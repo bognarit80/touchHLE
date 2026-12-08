@@ -44,11 +44,11 @@ pub const CLASSES: ClassExports = objc_classes! {
 // TODO: more?
 
 - (id)initWithFrame:(CGRect)frame {
+    () = msg_super![env; this setHidden:true];
     let this = msg_super![env; this initWithFrame:frame];
     // Undocumented: windows seem to be hidden by default on iOS, unlike views.
     // Super call to bypass the overriden setter on this class, which would post
     // a notification.
-    () = msg_super![env; this setHidden:true];
 
     let list = &mut env.framework_state.uikit.ui_view.ui_window.windows;
     list.push(this);
@@ -63,11 +63,11 @@ pub const CLASSES: ClassExports = objc_classes! {
 
 // NSCoding implementation
 - (id)initWithCoder:(id)coder {
+    () = msg_super![env; this setHidden:true];
     let this = msg_super![env; this initWithCoder:coder];
     // Undocumented: windows seem to be hidden by default on iOS, unlike views.
     // Super call to bypass the overriden setter on this class, which would post
     // a notification.
-    () = msg_super![env; this setHidden:true];
 
     let list = &mut env.framework_state.uikit.ui_view.ui_window.windows;
     list.push(this);

@@ -42,6 +42,13 @@ pub const CLASSES: ClassExports = objc_classes! {
     todo_objc_setter!(this, time_zone);
 }
 
+- (())setTimeStyle:(u32)style {
+    if style == 1 {
+        let str = ns_string::from_rust_string(env, String::from("HH:mm"));
+        () = msg![env; this setDateFormat:str];
+    }
+}
+
 - (id)stringFromDate:(id)date {
     let &NSDateFormatterHostObject {
         date_format

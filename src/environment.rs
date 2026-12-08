@@ -328,7 +328,7 @@ impl Environment {
                     // (UI)DeviceOrientation values (content has to rotate in
                     // the opposite direction to how the device rotates).
                     "UIInterfaceOrientationPortraitUpsideDown" => {
-                        window::DeviceOrientation::PortraitUpsideDown
+                        window::DeviceOrientation::Portrait
                     }
                     "UIInterfaceOrientationLandscapeLeft" => {
                         window::DeviceOrientation::LandscapeRight

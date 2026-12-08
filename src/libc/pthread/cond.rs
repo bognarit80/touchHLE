@@ -7,7 +7,7 @@
 
 use super::mutex::pthread_mutex_t;
 use crate::dyld::FunctionExports;
-use crate::libc::errno::{EINVAL, ETIMEDOUT};
+use crate::libc::errno::{EBUSY, EINVAL, ETIMEDOUT};
 use crate::libc::pthread::mutex::pthread_mutex_unlock;
 use crate::mem::{ConstPtr, MutPtr, Ptr, SafeRead};
 use crate::{export_c_func, Environment};
@@ -253,11 +253,12 @@ pub fn pthread_cond_destroy(env: &mut Environment, cond: MutPtr<pthread_cond_t>)
             return e;
         }
     };
-    let old_object = State::get_mut(env)
-        .condition_variables
-        .remove(&cond)
-        .unwrap();
-    assert!(old_object.waiting.is_empty() && old_object.waking.is_empty());
+    let conds = &mut State::get_mut(env).condition_variables;
+    let old_object = conds.get(&cond).unwrap();
+    if !old_object.waiting.is_empty() || !old_object.waking.is_empty() {
+        return EBUSY;
+    }
+    conds.remove(&cond);
     0 // success
 }
 
